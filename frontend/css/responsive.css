@@ -1,0 +1,119 @@
+/* Responsive */
+@media (max-width: 1024px) {
+    .hero,
+    .project-summary-grid,
+    .skills-layout,
+    .project-preview-grid,
+    .projects-container.case-grid,
+    .about-grid,
+    .contact-grid,
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .projects-container.case-grid .project-card:last-child,
+    .detail-grid .detail-card:last-child {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 900px) {
+    :root {
+        --nav-height: 76px;
+    }
+
+    .menu-toggle {
+        display: inline-block;
+    }
+
+    .navbar ul {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 14px;
+        right: 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 18px;
+        border-radius: 20px;
+        background: var(--panel-strong);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    }
+
+    .navbar ul.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .navbar ul li a {
+        display: block;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+    }
+
+    .section-shell {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .section-shell {
+        width: calc(100% - 18px);
+        padding: 20px 16px;
+        border-radius: 20px;
+    }
+
+    .brand-text {
+        display: none;
+    }
+
+    .hero-actions,
+    .project-actions,
+    .nav-links,
+    .projects-cta {
+        flex-direction: column;
+    }
+
+    .button {
+        width: 100%;
+    }
+
+    .hero-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card {
+        flex-direction: column;
+    }
+
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .button,
+    .galeria .imagenes,
+    .navbar ul,
+    .menu-toggle span {
+        transition: none;
+    }
+}

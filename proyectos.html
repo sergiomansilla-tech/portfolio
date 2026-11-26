@@ -9,7 +9,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="frontend/css/variables.css">
+    <link rel="stylesheet" href="frontend/css/style.css">
+    <link rel="stylesheet" href="frontend/css/responsive.css?v=2">
+    <link rel="stylesheet" href="frontend/css/chat.css?v=3">
 </head>
 <body data-page="projects">
     <nav class="navbar">
@@ -47,32 +50,13 @@
         </section>
 
         <section class="section-shell">
-            <div class="projects-container case-grid">
-                <article class="project-card project-case reveal">
-                    <div class="case-head">
-                        <span class="feature-project-tag">Caso real 01</span>
-                        <h2 class="project-title">Sistema de Gestion para Kiosco</h2>
-                    </div>
-                    <p class="case-problem"><strong>Problema:</strong> centralizar ventas, stock, proveedores y turnos en una unica herramienta para mejorar el control diario del negocio.</p>
-                    <div class="project-tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Tkinter</span>
-                        <span class="tech-tag">MySQL</span>
-                        <span class="tech-tag">POO</span>
-                    </div>
-                    <p class="project-description">
-                        Desarrolle un sistema de escritorio con modulos para caja, inventario, usuarios, reportes y proveedores.
-                        La arquitectura orientada a objetos facilita mantenimiento, escalabilidad y separacion de responsabilidades.
-                    </p>
-                    <div class="project-actions">
-                        <a href="proyecto-kiosco.html" class="button button-primary">Ver caso</a>
-                        <a href="https://github.com/sergiorc182/Kiosco-CRM" class="button button-secondary" target="_blank" rel="noopener noreferrer">Ver codigo</a>
-                    </div>
-                </article>
+            <div id="proyectos-estado" class="data-state" hidden></div>
+            <div id="proyectos-dinamicos" class="projects-container case-grid"></div>
 
+            <div class="project-preview-grid" style="margin-top: 32px;">
                 <article class="project-card project-case reveal">
                     <div class="case-head">
-                        <span class="feature-project-tag">Caso real 02</span>
+                        <span class="feature-project-tag">Caso Legacy</span>
                         <h2 class="project-title">Sistema de Gestion para Farmacia POS</h2>
                     </div>
                     <p class="case-problem"><strong>Problema:</strong> mejorar la operacion interna de una farmacia con un flujo mas ordenado para ventas, caja, compras, clientes y roles de usuario.</p>
@@ -98,16 +82,14 @@
                         <h2 class="project-title">Otros proyectos academicos y practicos</h2>
                     </div>
                     <p class="project-description">
-                        Durante mi formacion tambien trabaje en proyectos de biblioteca, clinica medica, simulacion de CPU,
-                        control de gastos, reservas hoteleras y APIs con Java, Spring Boot, React, PHP y distintas bases de datos.
+                        Durante mi formacion tambien trabaje en proyectos de gestion, simulacion y herramientas orientadas a negocio con Java, Python, PHP y distintas bases de datos.
                     </p>
                     <ul class="features-list">
-                        <li>Biblioteca con Java y MySQL.</li>
+                        <li>Sistema de biblioteca con Java y MySQL.</li>
                         <li>Control de gastos personales en Python.</li>
                         <li>Simulador de procesos de CPU en Java.</li>
-                        <li>Base de datos para clinica medica.</li>
-                        <li>API REST para concesionaria con Java, Spring Boot y React.</li>
-                        <li>Sistema de reservas para hotel con PHP y MySQL.</li>
+                        <li>Modelado de base de datos para clinica medica.</li>
+                        <li>Sistema ERP para concesionaria con Java, Spring Boot, MySQL y frontend React.</li>
                     </ul>
                 </article>
             </div>
@@ -119,6 +101,11 @@
     </main>
 
     <canvas id="background"></canvas>
-    <script src="js/script.js"></script>
+    <script src="config/firebase.config.js"></script>
+    <script src="frontend/js/services/firestore.service.js"></script>
+    <script src="frontend/js/renderers.js?v=3"></script>
+    <script src="frontend/js/router.js"></script>
+    <script src="frontend/js/main.js?v=2"></script>
+    <script src="frontend/js/chat.js?v=3"></script>
 </body>
 </html>

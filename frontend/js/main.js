@@ -1,3 +1,4 @@
+function initPortfolioEffects() {
 const canvas = document.getElementById("background");
 const ctx = canvas.getContext("2d");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -108,8 +109,8 @@ if (revealElements.length) {
                 }
             });
         }, {
-            threshold: 0.16,
-            rootMargin: "0px 0px -40px 0px"
+            threshold: 0.05,
+            rootMargin: "0px 0px -20px 0px"
         });
 
         revealElements.forEach((element) => observer.observe(element));
@@ -176,4 +177,18 @@ if (!prefersReducedMotion && finePointer) {
 
     window.addEventListener("resize", setCursorCanvasSize);
     animateSparks();
+}
+}
+
+function initApp(page) {
+    initPortfolioEffects();
+    if (window.PortfolioData) {
+        window.PortfolioData.init(page);
+    }
+}
+
+if (window.PortfolioRouter) {
+    window.PortfolioRouter.onAnyPage(initApp);
+} else {
+    initApp("home");
 }

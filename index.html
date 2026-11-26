@@ -3,13 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sergio Mansilla | Desarrollador Backend Junior | Java | Spring Boot | Python</title>
-    <meta name="description" content="Portfolio de Sergio Mansilla, estudiante de Analisis de Sistemas enfocado en desarrollo backend con Java, Python, MySQL y Spring Boot.">
+    <title>Sergio Mansilla | Analista de Sistemas | Java | Python | MySQL</title>
+    <meta name="description" content="Portfolio de Sergio Mansilla, Analista de Sistemas enfocado en desarrollo backend con Java, Python, MySQL y PHP.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="frontend/css/variables.css">
+    <link rel="stylesheet" href="frontend/css/style.css">
+    <link rel="stylesheet" href="frontend/css/responsive.css?v=2">
+    <link rel="stylesheet" href="frontend/css/chat.css?v=3">
 </head>
 <body data-page="home">
     <nav class="navbar">
@@ -28,7 +31,9 @@
                 <li><a href="#about">Sobre mi</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#education">Formacion</a></li>
+                <li><a href="#experiencia">Experiencia</a></li>
                 <li><a href="#projects">Proyectos</a></li>
+                <li><a href="#faq">FAQ</a></li>
                 <li><a href="#contact">Contacto</a></li>
             </ul>
         </div>
@@ -37,13 +42,14 @@
     <main>
         <section id="hero" class="hero section-shell">
             <div class="hero-copy reveal">
-                <span class="eyebrow">Backend Developer Junior</span>
-                <h1 class="title">Construyo sistemas utiles, escalables y pensados para resolver problemas reales.</h1>
-                <p class="subtitle">
+                <span class="eyebrow" id="hero-eyebrow">Analista de Sistemas</span>
+                <h1 class="title" id="hero-titulo">Construyo sistemas utiles, escalables y pensados para resolver problemas reales.</h1>
+                <p class="subtitle" id="hero-subtitle">
                     Soy Sergio Mansilla, estudiante de Analisis de Sistemas enfocado en backend. Trabajo con Java, Python,
-                    MySQL, Spring Boot, JavaScript y React para desarrollar aplicaciones con logica clara, datos bien organizados
+                    MySQL, Spring Boot (conocimiento inicial) y PHP para desarrollar aplicaciones con logica clara, datos bien organizados
                     y una mirada orientada al negocio.
                 </p>
+                <div id="perfil-estado" class="data-state" hidden></div>
                 <div class="hero-actions">
                     <a href="proyectos.html" class="button button-primary">Ver proyectos</a>
                     <a href="#contact" class="button button-secondary">Contactarme</a>
@@ -53,18 +59,17 @@
                     <span>Spring Boot</span>
                     <span>Python</span>
                     <span>MySQL</span>
-                    <span>Node.js</span>
-                    <span>React</span>
-
+                    <span>PHP</span>
+                    <span>JavaScript</span>
                 </div>
             </div>
 
             <div class="hero-panel reveal">
                 <div class="hero-card hero-card-main">
                     <p class="hero-card-label">Perfil</p>
-                    <h2>Desarrollador backend</h2>
-                    <p>
-                        Me enfoco en logica de negocio, bases de datos, APIs y sistemas de gestion.
+                    <h2 id="hero-especialidad">Desarrollo Backend y Analisis Funcional</h2>
+                    <p id="hero-perfil">
+                        Me enfoco en logica de negocio, bases de datos y sistemas de gestion.
                         Busco mi primera experiencia IT para aportar criterio tecnico, compromiso y ganas de aprender rapido en un entorno dinamico.
                     </p>
                 </div>
@@ -92,7 +97,7 @@
             </div>
             <div class="about-grid">
                 <article class="info-card reveal">
-                    <p>
+                    <p id="about-sobre-mi">
                         Soy estudiante de Analisis de Sistemas y estoy construyendo mi perfil profesional como desarrollador backend.
                         Disfruto transformar necesidades reales en sistemas ordenados, utiles y mantenibles, especialmente cuando
                         involucran logica de negocio, persistencia de datos y procesos operativos.
@@ -112,14 +117,14 @@
                 <span class="eyebrow">Stack</span>
                 <h2>Tecnologias con las que puedo aportar</h2>
             </div>
-            <div class="skills-layout">
+            <div id="skills-estado" class="data-state" hidden></div>
+            <div class="skills-layout" id="skills-content">
                 <article class="skill-group reveal">
                     <h3>Backend</h3>
                     <div class="badge-grid">
                         <span class="skill-badge">Java</span>
-                        <span class="skill-badge">Spring Boot</span>
+                        <span class="skill-badge">Spring Boot (inicial)</span>
                         <span class="skill-badge">Python</span>
-                        <span class="skill-badge">Node.js</span>
                         <span class="skill-badge">PHP</span>
                         <span class="skill-badge">APIs REST</span>
                     </div>
@@ -128,20 +133,21 @@
                     <h3>Frontend</h3>
                     <div class="badge-grid">
                         <span class="skill-badge">JavaScript</span>
-                        <span class="skill-badge">React</span>
-                        <span class="skill-badge">HTML</span>
-                        <span class="skill-badge">CSS</span>
+                        <span class="skill-badge">HTML5</span>
+                        <span class="skill-badge">CSS3</span>
                     </div>
                 </article>
                 <article class="skill-group reveal">
                     <h3>Datos y herramientas</h3>
                     <div class="badge-grid">
                         <span class="skill-badge">MySQL</span>
-                        <span class="skill-badge">PostgreSQL</span>
+                        <span class="skill-badge">SQLite</span>
                         <span class="skill-badge">MongoDB</span>
+                        <span class="skill-badge">Cloud Firestore</span>
                         <span class="skill-badge">Git & GitHub</span>
+                        <span class="skill-badge">Maven</span>
+                        <span class="skill-badge">Postman</span>
                         <span class="skill-badge">SCRUM</span>
-                        <span class="skill-badge">Windows Server</span>
                     </div>
                 </article>
             </div>
@@ -152,11 +158,14 @@
                 <span class="eyebrow">Formacion</span>
                 <h2>Base academica y aprendizaje continuo</h2>
             </div>
-            <div class="timeline-card reveal">
-                <span class="timeline-tag">En curso</span>
-                <h3>Tecnicatura en Analisis de Sistemas</h3>
-                <p>Instituto de Formacion Tecnica 182</p>
-                <p>Actualmente cursando 3er año con foco en desarrollo de software, bases de datos y analisis de sistemas.</p>
+            <div id="education-estado" class="data-state" hidden></div>
+            <div id="education-content">
+                <article class="timeline-card reveal">
+                    <span class="timeline-tag">En curso</span>
+                    <h3>Tecnicatura en Analisis de Sistemas</h3>
+                    <p>Instituto de Formacion Tecnica 182</p>
+                    <p>Actualmente cursando 3er año con foco en desarrollo de software, bases de datos y analisis de sistemas.</p>
+                </article>
             </div>
         </section>
 
@@ -169,49 +178,28 @@
                     compras y control operativo. Cada proyecto busca resolver un problema concreto con una base tecnica clara.
                 </p>
             </div>
-            <div class="project-preview-grid">
-                <article class="feature-project reveal">
-                    <div class="feature-project-top">
-                        <span class="feature-project-tag">Caso real 01</span>
-                        <h3>Sistema de Gestion para Kiosco</h3>
-                    </div>
-                    <p>
-                        CRM operativo para un kiosco con ventas, stock, proveedores, turnos y reportes.
-                        Diseñado para ordenar tareas diarias y centralizar informacion clave.
-                    </p>
-                    <div class="inline-badges">
-                        <span>Python</span>
-                        <span>Tkinter</span>
-                        <span>MySQL</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="proyecto-kiosco.html" class="button button-primary">Ver caso</a>
-                        <a href="https://github.com/sergiorc182/Kiosco-CRM" class="button button-secondary" target="_blank" rel="noopener noreferrer">Ver codigo</a>
-                    </div>
-                </article>
-                <article class="feature-project reveal">
-                    <div class="feature-project-top">
-                        <span class="feature-project-tag">Caso real 02</span>
-                        <h3>Sistema de Gestion para Farmacia POS</h3>
-                    </div>
-                    <p>
-                        Sistema de escritorio para punto de venta y administracion interna con caja, compras,
-                        clientes, proveedores, historial de ventas y gestion de usuarios, pensado para mejorar la operacion de una farmacia.
-                    </p>
-                    <div class="inline-badges">
-                        <span>Java</span>
-                        <span>Swing</span>
-                        <span>MySQL</span>
-                    </div>
-                    <div class="project-actions">
-                        <a href="proyecto-farmacia.html" class="button button-primary">Ver caso</a>
-                        <a href="https://github.com/sergiorc182/Sistema-Farmacia-POS" class="button button-secondary" target="_blank" rel="noopener noreferrer">Ver codigo</a>
-                    </div>
-                </article>
-            </div>
+            <div id="proyectos-estado" class="data-state" hidden></div>
+            <div id="proyectos-dinamicos" class="project-preview-grid"></div>
             <div class="projects-cta reveal">
                 <a href="proyectos.html" class="button button-secondary">Explorar todos los proyectos</a>
             </div>
+        </section>
+
+        <section id="experiencia" class="section-shell">
+            <div class="section-heading reveal">
+                <h2>Experiencia</h2>
+            </div>
+            <div id="experiencia-estado" class="data-state" hidden></div>
+            <div id="experiencia-content" class="detail-grid"></div>
+        </section>
+
+        <section id="faq" class="section-shell">
+            <div class="section-heading reveal">
+                <span class="eyebrow">FAQ</span>
+                <h2>Preguntas frecuentes</h2>
+            </div>
+            <div id="faq-estado" class="data-state" hidden></div>
+            <div id="faq-content" class="detail-grid"></div>
         </section>
 
         <section id="contact" class="section-shell">
@@ -223,32 +211,32 @@
                 </p>
             </div>
             <div class="contact-grid">
-                <a class="contact-card reveal" href="mailto:yuthielmansillarc@gmail.com?subject=Contacto%20desde%20tu%20portfolio" target="_blank" rel="noopener noreferrer">
+                <a class="contact-card reveal" id="contact-email-card" href="mailto:sergiomansilla.tech@gmail.com?subject=Contacto%20desde%20tu%20portfolio" target="_blank" rel="noopener noreferrer">
                     <i class="fas fa-envelope"></i>
                     <div>
                         <h3>Email</h3>
-                        <p>sergiomansilla@gmail.com</p>
+                        <p id="contact-email">sergiomansilla.tech@gmail.com</p>
                     </div>
                 </a>
-                <a class="contact-card reveal" href="https://github.com/sergiorc182" target="_blank" rel="noopener noreferrer">
+                <a class="contact-card reveal" id="contact-github" href="https://github.com/sergiorc182" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-github"></i>
                     <div>
                         <h3>GitHub</h3>
                         <p>github.com/sergiorc182</p>
                     </div>
                 </a>
-                <a class="contact-card reveal" href="https://www.linkedin.com/in/sergiomansilla-data" target="_blank" rel="noopener noreferrer">
+                <a class="contact-card reveal" id="contact-linkedin" href="https://www.linkedin.com/in/sergiomansilla-data" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-linkedin"></i>
                     <div>
                         <h3>LinkedIn</h3>
                         <p>linkedin.com/in/sergiomansilla-data</p>
                     </div>
                 </a>
-                <a class="contact-card reveal" href="https://wa.me/5491151040619" target="_blank" rel="noopener noreferrer">
+                <a class="contact-card reveal" id="contact-whatsapp" href="https://wa.me/5491151040619?text=Hola%20Sergio%2C%20te%20contacto%20desde%20tu%20portfolio" target="_blank" rel="noopener noreferrer">
                     <i class="fab fa-whatsapp"></i>
                     <div>
                         <h3>WhatsApp</h3>
-                        <p>Contacto rapido para entrevistas y oportunidades.</p>
+                        <p>+54 9 11 5104-0619</p>
                     </div>
                 </a>
             </div>
@@ -256,6 +244,11 @@
     </main>
 
     <canvas id="background"></canvas>
-    <script src="js/script.js"></script>
+    <script src="config/firebase.config.js"></script>
+    <script src="frontend/js/services/firestore.service.js"></script>
+    <script src="frontend/js/renderers.js?v=3"></script>
+    <script src="frontend/js/router.js"></script>
+    <script src="frontend/js/main.js?v=2"></script>
+    <script src="frontend/js/chat.js?v=3"></script>
 </body>
 </html>

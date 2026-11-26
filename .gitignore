@@ -1,0 +1,23 @@
+target/
+*.class
+.idea/
+.vscode/
+serviceAccountKey.json
+*-firebase-adminsdk-*.json
+GOOGLE_APPLICATION_CREDENTIALS
+Proyecto-practicas-III-main/
+__pycache__/
+*.pyc
+
+# Secretos y entorno local (nunca versionar)
+.env
+.env.*
+!.env.example
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+*.pem
+*.key
+secrets/
+.tools/
+*.log
+*.bak
