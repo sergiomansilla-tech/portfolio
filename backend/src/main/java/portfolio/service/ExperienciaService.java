@@ -3,6 +3,7 @@ package portfolio.service;
 import portfolio.model.Experiencia;
 import portfolio.repository.ExperienciaRepository;
 import portfolio.util.RepositoryException;
+import portfolio.util.TtlCache;
 
 import java.util.Comparator;
 import java.util.List;
@@ -13,9 +14,10 @@ public class ExperienciaService {
     public static final String ID_EXCLUIDO_LEGACY = "ceramica-sp";
 
     private final ExperienciaRepository repository = new ExperienciaRepository();
+    private final TtlCache<List<Experiencia>> cache = new TtlCache<>();
 
     public List<Experiencia> getExperiencias() throws RepositoryException {
-        return filtrarYOrdenar(repository.findAll());
+        return cache.getOrLoad(() -> filtrarYOrdenar(repository.findAll()));
     }
 
     public static List<Experiencia> filtrarYOrdenar(List<Experiencia> experiencias) {

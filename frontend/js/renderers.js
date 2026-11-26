@@ -6,6 +6,14 @@
         return typeof value === "string" ? value.trim() : "";
     }
 
+    function safeHttpUrl(value) {
+        const clean = text(value);
+        if (!clean || /[\u0000-\u001F\u007F]/.test(clean)) {
+            return "";
+        }
+        return /^https?:\/\/[^/\s?#]+(?:[/?#][^\s]*)?$/i.test(clean) ? clean : "";
+    }
+
     function escapeHtml(value) {
         return text(value)
             .replace(/&/g, "&amp;")
@@ -102,7 +110,7 @@
         }
 
         const githubElement = doc.getElementById("contact-github");
-        const github = text(perfil.github);
+        const github = safeHttpUrl(perfil.github);
         if (githubElement && github) {
             githubElement.href = github;
             const textEl = githubElement.querySelector("p");
@@ -112,7 +120,7 @@
         }
 
         const linkedinElement = doc.getElementById("contact-linkedin");
-        const linkedin = text(perfil.linkedin);
+        const linkedin = safeHttpUrl(perfil.linkedin);
         if (linkedinElement && linkedin) {
             linkedinElement.href = linkedin;
             const textEl = linkedinElement.querySelector("p");
@@ -155,8 +163,9 @@
             if (proyecto.id === "sistema-kiosco" || text(proyecto.nombre).toLowerCase().includes("kiosco")) {
                 actions.push("<a href=\"proyecto-kiosco.html\" class=\"button button-primary\">Ver caso</a>");
             }
-            if (text(proyecto.githubUrl)) {
-                actions.push("<a href=\"" + escapeHtml(proyecto.githubUrl) + "\" class=\"button button-secondary\" target=\"_blank\" rel=\"noopener noreferrer\">Ver código</a>");
+            const githubUrl = safeHttpUrl(proyecto.githubUrl);
+            if (githubUrl) {
+                actions.push("<a href=\"" + escapeHtml(githubUrl) + "\" class=\"button button-secondary\" target=\"_blank\" rel=\"noopener noreferrer\">Ver código</a>");
             }
 
             const actionsHtml = actions.length
@@ -200,11 +209,6 @@
                 (desc ? "<p class=\"skill-description\">" + escapeHtml(desc) + "</p>" : "") +
                 "</article>";
         }).join("");
-    }
-
-    function safeHttpUrl(value) {
-        const clean = text(value);
-        return /^https?:\/\//i.test(clean) ? clean : "";
     }
 
     function renderExperiencia(experiencias) {
@@ -364,6 +368,9 @@
 
     global.PortfolioData = Object.freeze({
         init: init,
+        utils: Object.freeze({
+            safeHttpUrl: safeHttpUrl
+        }),
         renderers: Object.freeze({
             renderPerfil: renderPerfil,
             renderProyectos: renderProyectos,

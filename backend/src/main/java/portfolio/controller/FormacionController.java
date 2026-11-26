@@ -20,7 +20,7 @@ public class FormacionController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws IOException {
         try {
-            JsonWriter.write(response, HttpServletResponse.SC_OK,
+            JsonWriter.writePublic(response, HttpServletResponse.SC_OK,
                     ApiResponse.ok(service.getFormacion()));
         } catch (Exception exception) {
             ApiErrorHandler.handle(response, exception);

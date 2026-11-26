@@ -11,6 +11,7 @@ import portfolio.model.ChatRequest;
 import portfolio.model.ChatResponse;
 import portfolio.model.ContextoAgente;
 import portfolio.util.ChatException;
+import portfolio.util.RateLimitPolicy;
 import portfolio.util.RateLimiter;
 import portfolio.util.RepositoryException;
 
@@ -52,16 +53,24 @@ public class AgenteService {
     private final LlmClient client;
     private final AjustesProvider ajustesProvider;
     private final ContextoProvider contextoProvider;
-    private final RateLimiter rateLimiter;
+    private final RateLimitPolicy rateLimiter;
+    private final RateLimitPolicy limiteGlobalInstancia;
     private final Semaphore concurrencia = new Semaphore(MAX_CONCURRENTES);
 
     public AgenteService(AgenteConfig config, LlmClient client, AjustesProvider ajustesProvider,
-                         ContextoProvider contextoProvider, RateLimiter rateLimiter) {
+                         ContextoProvider contextoProvider, RateLimitPolicy rateLimiter) {
+        this(config, client, ajustesProvider, contextoProvider, rateLimiter, null);
+    }
+
+    public AgenteService(AgenteConfig config, LlmClient client, AjustesProvider ajustesProvider,
+                         ContextoProvider contextoProvider, RateLimitPolicy rateLimiter,
+                         RateLimitPolicy limiteGlobalInstancia) {
         this.config = config;
         this.client = client;
         this.ajustesProvider = ajustesProvider;
         this.contextoProvider = contextoProvider;
         this.rateLimiter = rateLimiter;
+        this.limiteGlobalInstancia = limiteGlobalInstancia;
     }
 
     public static AgenteService createDefault() {
@@ -77,8 +86,11 @@ public class AgenteService {
             cliente = new GrokClient(config);
         }
         ConfiguracionService configuracion = new ConfiguracionService();
+        // Proteccion local por instancia: 10 req/min por IP y techo de 120 req/5min por instancia.
+        // En Cloud Run debe complementarse con --max-instances y cuotas/alertas de presupuesto.
         return new AgenteService(config, cliente, configuracion::getAjustes,
-                new KnowledgeService(), new RateLimiter(10, 60_000L));
+                new KnowledgeService(), new RateLimiter(10, 60_000L),
+                new RateLimiter(120, 5 * 60_000L, 1, System::currentTimeMillis));
     }
 
     public ChatResponse chatear(String contentType, String cuerpo, String clienteId) throws ChatException {
@@ -102,6 +114,9 @@ public class AgenteService {
         }
         if (!rateLimiter.tryAcquire(clienteId)) {
             throw new ChatException(429, "Demasiadas solicitudes. Espera un momento antes de volver a escribir.");
+        }
+        if (limiteGlobalInstancia != null && !limiteGlobalInstancia.tryAcquire("__global__")) {
+            throw new ChatException(429, "El asistente alcanzo el limite temporal de consultas. Intenta nuevamente en unos minutos.");
         }
         if (!concurrencia.tryAcquire()) {
             throw new ChatException(429, "El asistente esta atendiendo muchas consultas. Intenta nuevamente en unos segundos.");

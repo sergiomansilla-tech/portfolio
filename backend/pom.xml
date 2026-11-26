@@ -24,12 +24,12 @@
         <dependency>
             <groupId>com.google.firebase</groupId>
             <artifactId>firebase-admin</artifactId>
-            <version>9.2.0</version>
+            <version>9.9.0</version>
         </dependency>
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
-            <version>2.11.0</version>
+            <version>2.12.1</version>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -47,6 +47,12 @@
                 <artifactId>maven-war-plugin</artifactId>
                 <version>3.4.0</version>
                 <configuration>
+                    <packagingExcludes>
+                        WEB-INF/classes/portfolio/util/FirestoreDataUpdater*.class,
+                        WEB-INF/classes/portfolio/util/EndpointAuditor*.class,
+                        WEB-INF/classes/portfolio/util/FirestoreSchemaInspector*.class,
+                        WEB-INF/classes/portfolio/util/FirestoreConnectionCheck*.class
+                    </packagingExcludes>
                     <webResources>
                         <resource>
                             <directory>${project.basedir}/..</directory>
@@ -59,6 +65,7 @@
                             <targetPath>frontend</targetPath>
                             <excludes>
                                 <exclude>**/*.bak</exclude>
+                                <exclude>tests/**</exclude>
                             </excludes>
                         </resource>
                         <resource>

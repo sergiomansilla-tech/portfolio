@@ -3,6 +3,7 @@ package portfolio.service;
 import portfolio.model.Proyecto;
 import portfolio.repository.ProyectoRepository;
 import portfolio.util.RepositoryException;
+import portfolio.util.TtlCache;
 
 import java.util.Comparator;
 import java.util.List;
@@ -17,9 +18,10 @@ public class ProyectoService {
     );
 
     private final ProyectoRepository repository = new ProyectoRepository();
+    private final TtlCache<List<Proyecto>> cache = new TtlCache<>();
 
     public List<Proyecto> getProyectos() throws RepositoryException {
-        return filtrarYOrdenar(repository.findAll());
+        return cache.getOrLoad(() -> filtrarYOrdenar(repository.findAll()));
     }
 
     public static List<Proyecto> filtrarYOrdenar(List<Proyecto> proyectos) {
