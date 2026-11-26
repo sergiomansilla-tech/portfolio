@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Server port="-1" shutdown="SHUTDOWN">
+    <Listener className="org.apache.catalina.startup.VersionLoggerListener" />
+    <Listener className="org.apache.catalina.core.AprLifecycleListener" />
+    <Listener className="org.apache.catalina.core.JreMemoryLeakPreventionListener" />
+    <Listener className="org.apache.catalina.mbeans.GlobalResourcesLifecycleListener" />
+    <Listener className="org.apache.catalina.core.ThreadLocalLeakPreventionListener" />
+
+    <Service name="Catalina">
+        <!-- Escucha en 0.0.0.0 y en el puerto inyectado por Cloud Run (${port}, por defecto 8080) -->
+        <Connector port="${port}"
+                   address="0.0.0.0"
+                   protocol="HTTP/1.1"
+                   connectionTimeout="20000"
+                   maxParameterCount="1000"
+                   URIEncoding="UTF-8"
+                   compression="on"
+                   compressionMinSize="1024"
+                   compressibleMimeType="text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json" />
+
+        <Engine name="Catalina" defaultHost="localhost">
+            <Host name="localhost" appBase="webapps" unpackWARs="true" autoDeploy="false">
+                <!-- Respeta IP real y esquema HTTPS enviados por el proxy reverso de Google Cloud Run -->
+                <Valve className="org.apache.catalina.valves.RemoteIpValve"
+                       remoteIpHeader="X-Forwarded-For"
+                       protocolHeader="X-Forwarded-Proto"
+                       httpsServerPort="443" />
+
+                <!-- Oculta version de Tomcat y stack traces en paginas de error -->
+                <Valve className="org.apache.catalina.valves.ErrorReportValve"
+                       showReport="false"
+                       showServerInfo="false" />
+            </Host>
+        </Engine>
+    </Service>
+</Server>

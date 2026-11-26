@@ -8,11 +8,23 @@ import portfolio.util.FirestoreConnectionException;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.function.Function;
+import java.util.logging.Logger;
 
+/**
+ * Inicializacion segura de Cloud Firestore.
+ * - En Google Cloud Run (o sin GOOGLE_APPLICATION_CREDENTIALS): utiliza Application Default
+ *   Credentials (ADC) provistas por la cuenta de servicio asignada al servicio Cloud Run.
+ * - En desarrollo local: permite indicar la ruta al JSON mediante GOOGLE_APPLICATION_CREDENTIALS
+ *   (siempre fuera del repositorio y nunca dentro de la imagen Docker).
+ */
 public final class FirebaseConfig {
 
+    private static final Logger LOG = Logger.getLogger(FirebaseConfig.class.getName());
     private static final String CREDENTIALS_ENV = "GOOGLE_APPLICATION_CREDENTIALS";
     private static final String PROJECT_ID_ENV = "FIREBASE_PROJECT_ID";
+    private static final String GCP_PROJECT_ENV = "GOOGLE_CLOUD_PROJECT";
+    private static final String CLOUD_RUN_SERVICE_ENV = "K_SERVICE";
     private static final String DEFAULT_PROJECT_ID = "portfolio-c61bb";
 
     private static volatile Firestore firestore;
@@ -50,29 +62,56 @@ public final class FirebaseConfig {
     }
 
     public static boolean hasCredentialsConfigured() {
-        String path = System.getenv(CREDENTIALS_ENV);
-        return path != null && !path.isBlank();
+        return !usesApplicationDefaultCredentials(System::getenv) || isCloudRunEnvironment(System::getenv);
+    }
+
+    public static boolean isCloudRunEnvironment() {
+        return isCloudRunEnvironment(System::getenv);
+    }
+
+    static boolean isCloudRunEnvironment(Function<String, String> env) {
+        String service = env.apply(CLOUD_RUN_SERVICE_ENV);
+        return service != null && !service.isBlank();
+    }
+
+    static boolean usesApplicationDefaultCredentials(Function<String, String> env) {
+        String path = env.apply(CREDENTIALS_ENV);
+        return path == null || path.isBlank();
     }
 
     public static String getProjectId() {
-        String configured = System.getenv(PROJECT_ID_ENV);
-        if (configured == null || configured.isBlank()) {
-            return DEFAULT_PROJECT_ID;
+        return resolveProjectId(System::getenv);
+    }
+
+    static String resolveProjectId(Function<String, String> env) {
+        String configured = env.apply(PROJECT_ID_ENV);
+        if (configured != null && !configured.isBlank()) {
+            return configured.trim();
         }
-        return configured;
+        String gcpProject = env.apply(GCP_PROJECT_ENV);
+        if (gcpProject != null && !gcpProject.isBlank()) {
+            return gcpProject.trim();
+        }
+        return DEFAULT_PROJECT_ID;
     }
 
     private static GoogleCredentials loadCredentials() throws FirestoreConnectionException {
         String path = System.getenv(CREDENTIALS_ENV);
-        if (path == null || path.isBlank()) {
-            throw new FirestoreConnectionException(
-                    "Falta la variable GOOGLE_APPLICATION_CREDENTIALS");
+        if (path != null && !path.isBlank()) {
+            LOG.info("Inicializando Firestore con credencial local configurada por entorno.");
+            try (InputStream in = new FileInputStream(path.trim())) {
+                return GoogleCredentials.fromStream(in);
+            } catch (IOException exception) {
+                throw new FirestoreConnectionException(
+                        "No se pudieron leer las credenciales de Firestore");
+            }
         }
-        try (InputStream in = new FileInputStream(path)) {
-            return GoogleCredentials.fromStream(in);
+        LOG.info("Inicializando Firestore mediante Application Default Credentials (ADC).");
+        try {
+            return GoogleCredentials.getApplicationDefault();
         } catch (IOException exception) {
             throw new FirestoreConnectionException(
-                    "No se pudieron leer las credenciales de Firestore");
+                    "No se pudieron obtener Application Default Credentials para Firestore");
         }
     }
 }

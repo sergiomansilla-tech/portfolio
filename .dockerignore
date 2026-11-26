@@ -1,0 +1,32 @@
+# Control de versiones e IDE
+.git
+.gitignore
+.idea/
+.vscode/
+
+# Secretos, variables de entorno y credenciales Firebase (NUNCA incluir en la imagen)
+.env
+.env.*
+secrets/
+*.json
+*firebase-adminsdk*
+serviceAccount*
+*.pem
+*.key
+*.p12
+*.jks
+
+# Herramientas locales, scripts de Windows y compilaciones previas
+.tools/
+scripts/
+backend/target/
+Proyecto-practicas-III-main/
+
+# Archivos temporales, logs, backups y documentacion no necesaria en runtime
+*.log
+*.bak
+*.tmp
+*.swp
+*.md
+Dockerfile
+.dockerignore

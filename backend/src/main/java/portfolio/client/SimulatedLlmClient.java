@@ -64,7 +64,7 @@ public class SimulatedLlmClient implements LlmClient {
             return prefijo + "Clementina - Sistema de Gestión Académica (https://isft182.edu.ar/clementina) es una aplicación web desarrollada para el ISFT N.º 182 "
                     + "con PHP, PDO, MySQL/MariaDB, HTML5, CSS3 y JavaScript vanilla. Incluye tres paneles por rol (Alumnos, Preceptores y Docentes), "
                     + "base de datos normalizada en 3FN (29 tablas), migraciones SQL, validaciones académicas, pruebas automatizadas en PHP y despliegue en servidor real. "
-                    + "Repositorio: https://github.com/sergiorc182/clementina";
+                    + "Repositorio: https://github.com/sergiomansilla-tech/clementina";
         }
 
         if (contiene(q, "nutricion") || contiene(q, "encuesta")) {
@@ -81,19 +81,19 @@ public class SimulatedLlmClient implements LlmClient {
         if (contiene(q, "farmacia")) {
             return prefijo + "El Sistema de Gestión para Farmacia POS (caso legacy publicado en proyecto-farmacia.html) "
                     + "es un sistema POS de escritorio construido en Java, Swing y MySQL (POO) con módulos de caja, ventas, compras, proveedores, clientes y roles. "
-                    + "Repositorio: https://github.com/sergiorc182/Sistema-Farmacia-POS";
+                    + "Repositorio: https://github.com/sergiomansilla-tech/Sistema-Farmacia-POS";
         }
 
         if (contiene(q, "kiosco")) {
             return prefijo + "El Sistema de Gestión para Kiosco es una aplicación de escritorio (Python, Tkinter, MySQL, POO) "
                     + "para control de caja y turnos, stock, ventas diarias, compras, proveedores y roles. "
-                    + "Podés ver el caso en proyecto-kiosco.html y el código en https://github.com/sergiorc182/Kiosco-CRM";
+                    + "Podés ver el caso en proyecto-kiosco.html y el código en https://github.com/sergiomansilla-tech/Kiosco-CRM";
         }
 
         if (contiene(q, "erp") || contiene(q, "concesionaria")) {
             return prefijo + "El Sistema ERP para Concesionaria es un MVP con base de datos relacional normalizada (32 tablas), "
                     + "API REST en capas con Java, Spring Boot, Spring Data JPA, Hibernate y MySQL, y frontend en React, JavaScript, Axios, React Router y Vite. "
-                    + "Repositorio: https://github.com/sergiorc182/ERP-concesionaria-";
+                    + "Repositorio: https://github.com/sergiomansilla-tech/ERP-concesionaria-";
         }
 
         if (contiene(q, "experiencia") || contiene(q, "trabajo") || contiene(q, "experience")) {
@@ -127,7 +127,7 @@ public class SimulatedLlmClient implements LlmClient {
 
         if (contiene(q, "codigo") || contiene(q, "github") || contiene(q, "repositorio") || contiene(q, "contacto") || contiene(q, "linkedin") || contiene(q, "email") || contiene(q, "whatsapp")) {
             return prefijo + "Podés ver su código y contactarlo en:\n"
-                    + "- GitHub: https://github.com/sergiorc182\n"
+                    + "- GitHub: https://github.com/sergiomansilla-tech\n"
                     + "- LinkedIn: https://www.linkedin.com/in/sergiomansilla-data\n"
                     + "- Email: sergiomansilla.tech@gmail.com\n"
                     + "- WhatsApp: +54 9 11 5104-0619 (https://wa.me/5491151040619)";

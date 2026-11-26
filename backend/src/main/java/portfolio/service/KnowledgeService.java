@@ -34,7 +34,7 @@ public class KnowledgeService implements AgenteService.ContextoProvider {
     /** Caso legacy publicado como pagina estatica en proyectos.html / proyecto-farmacia.html. */
     private static final String FARMACIA_LEGACY = "Sistema de Gestion para Farmacia POS (caso legacy publicado en el sitio, pagina proyecto-farmacia.html): "
             + "sistema POS de escritorio con Java, Swing y MySQL (POO). Modulos de caja, historial de ventas, compras, proveedores, "
-            + "clientes, usuarios y roles. Codigo: https://github.com/sergiorc182/Sistema-Farmacia-POS";
+            + "clientes, usuarios y roles. Codigo: https://github.com/sergiomansilla-tech/Sistema-Farmacia-POS";
 
     private final PerfilService perfilService = new PerfilService();
     private final ProyectoService proyectoService = new ProyectoService();

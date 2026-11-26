@@ -65,12 +65,20 @@ class AgenteComponentesTest {
 
     @Test
     void configSoportaGeminiYNoExponeLaClave() {
-        AgenteConfig gem = AgenteConfig.from(k -> "GEMINI_API_KEY".equals(k) ? CLAVE_FALSA : null);
+        AgenteConfig gem = AgenteConfig.from(k -> "GEMINI_API_KEY".equals(k) ? CLAVE_FALSA + "\r\n" : null);
         assertTrue(gem.isConfigurado());
         assertFalse(gem.isModoSimulado());
+        assertEquals(CLAVE_FALSA, gem.apiKeyParaProveedor(), "Debe limpiar saltos de linea de Secret Manager");
         assertEquals(AgenteConfig.GEMINI_MODELO_DEFECTO, gem.getModel());
         assertEquals(AgenteConfig.GEMINI_BASE_URL_DEFECTO, gem.getBaseUrl());
         assertFalse(gem.toString().contains(CLAVE_FALSA));
+
+        AgenteConfig cloudRunConGemini = AgenteConfig.from(
+                k -> "K_SERVICE".equals(k) ? "portfolio"
+                        : ("GEMINI_API_KEY".equals(k) ? CLAVE_FALSA
+                        : ("AGENT_SIMULATED_MODE".equals(k) ? "true" : null)));
+        assertTrue(cloudRunConGemini.isConfigurado());
+        assertFalse(cloudRunConGemini.isModoSimulado());
     }
 
     // ---- RateLimiter ----
@@ -211,6 +219,11 @@ class AgenteComponentesTest {
                 k -> "XAI_API_KEY".equals(k) ? CLAVE_FALSA : ("AGENT_SIMULATED_MODE".equals(k) ? "true" : null));
         assertTrue(conClaveYSimulado.isConfigurado());
         assertFalse(conClaveYSimulado.isModoSimulado(), "Si existe XAI_API_KEY real debe prevalecer Grok");
+
+        AgenteConfig cloudRunNuncaSimula = AgenteConfig.from(
+                k -> "K_SERVICE".equals(k) ? "portfolio" : ("AGENT_SIMULATED_MODE".equals(k) ? "true" : null));
+        assertFalse(cloudRunNuncaSimula.isModoSimulado(), "En Cloud Run nunca debe activarse el modo simulado");
+        assertFalse(cloudRunNuncaSimula.isDisponible());
     }
 
     @Test

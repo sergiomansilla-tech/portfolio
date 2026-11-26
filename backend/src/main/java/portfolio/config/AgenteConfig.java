@@ -49,7 +49,8 @@ public final class AgenteConfig {
 
     public static AgenteConfig from(Function<String, String> env) {
         String sim = env.apply("AGENT_SIMULATED_MODE");
-        boolean simulado = sim != null && "true".equalsIgnoreCase(sim.trim());
+        boolean enCloudRun = !trim(env.apply("K_SERVICE")).isEmpty();
+        boolean simulado = !enCloudRun && sim != null && "true".equalsIgnoreCase(sim.trim());
 
         String geminiKey = trim(env.apply("GEMINI_API_KEY"));
         if (!geminiKey.isEmpty()) {
